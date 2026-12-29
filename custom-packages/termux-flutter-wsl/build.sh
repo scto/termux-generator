@@ -1,7 +1,7 @@
 TERMUX_PKG_HOMEPAGE=https://github.com/ImL1s/termux-flutter-wsl
-TERMUX_PKG_DESCRIPTION="Termux Flutter WSL tooling repackaged for android.zero.studio"
+TERMUX_PKG_DESCRIPTION="Termux Flutter WSL tooling repackaged for com.codeforge.app"
 TERMUX_PKG_LICENSE="MIT"
-TERMUX_PKG_MAINTAINER="zero studio"
+TERMUX_PKG_MAINTAINER="codeforge app"
 TERMUX_PKG_VERSION=1.0.0
 TERMUX_PKG_SRCURL=https://github.com/ImL1s/termux-flutter-wsl/archive/refs/heads/main.tar.gz
 TERMUX_PKG_SHA256=SKIP_CHECKSUM
@@ -13,10 +13,10 @@ TERMUX_PKG_BUILD_IN_SRC=true
 termux_step_pre_configure() {
 	cd "$TERMUX_PKG_SRCDIR"
 	if [ -f android/app/build.gradle ]; then
-		sed -i 's/applicationId[[:space:]]\+"[^"]*"/applicationId "android.zero.studio"/g' android/app/build.gradle
+		sed -i 's/applicationId[[:space:]]\+"[^"]*"/applicationId "com.codeforge.app"/g' android/app/build.gradle
 	fi
 	if [ -f android/app/src/main/AndroidManifest.xml ]; then
-		sed -i 's/package="[^"]*"/package="android.zero.studio"/g' android/app/src/main/AndroidManifest.xml
+		sed -i 's/package="[^"]*"/package="com.codeforge.app"/g' android/app/src/main/AndroidManifest.xml
 	fi
 }
 
