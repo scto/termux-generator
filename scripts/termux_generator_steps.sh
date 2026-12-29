@@ -99,6 +99,14 @@ patch_bootstraps() {
 
     apply_patches "$TERMUX_APP_TYPE-patches/bootstrap-patches" termux-packages-main
 
+    # doxygen hat den Tag Release_1_19_0 am 29.12.2026 neu gesetzt (Commit a4bd8c8), das GitHub-Archiv
+    # hat seitdem eine andere Prüfsumme als in termux-packages. Ersetzt wird nur der alte Wert; sobald
+    # termux-packages die Prüfsumme selbst korrigiert, tut diese Zeile nichts mehr.
+    if [[ -f termux-packages-main/packages/doxygen/build.sh ]]; then
+        portable_sed_i -e 's/fe9147d5d423cf2433dc8e5190429b16fa97caecd381c285b622502fb54203b6/ee96512bf40caac55e7e98f68caa836d4a8b60fd91734287b2f6d12b4daf00a8/' \
+            termux-packages-main/packages/doxygen/build.sh
+    fi
+
 	if [[ "$TERMUX_APP__USER_PATH" != "/data/data" ]]; then
 		replace_termux_user_path termux-packages-main "$TERMUX_APP__USER_PATH"
 	fi
