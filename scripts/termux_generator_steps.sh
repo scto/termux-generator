@@ -157,7 +157,9 @@ patch_apps() {
 build_termux_x11() {
     pushd termux-apps-main/termux-x11
 
-    ./gradlew assembleDebug
+    # Das Companion-Paket (.deb mit den Loadern aller Architekturen) baut termux-x11 inzwischen
+    # nicht mehr mit assembleDebug, sondern mit einer eigenen Aufgabe (shell-loader/companion-package.gradle).
+    ./gradlew assembleDebug :shell-loader:buildCompanionPackage
 
     popd
 }
