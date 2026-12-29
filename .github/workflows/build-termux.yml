@@ -7,7 +7,7 @@ on:
         description: "Include additional packages in bootstrap in a comma-separated list."
         required: false
       name:
-        description: "Specify TERMUX_APP__PACKAGE_NAME name."
+        description: "Specify TERMUX_APP__PACKAGE_NAME name. -> com.codeforge.app"
         required: false
       user-path:
         description: "Specify TERMUX_APP__USER_PATH path."
