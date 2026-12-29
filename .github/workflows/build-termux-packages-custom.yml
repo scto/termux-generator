@@ -27,7 +27,7 @@ on:
         required: false
         default: "master"
       skip-checks:
-        description: "Skip package lint/checks (dependencies are always built)"
+        description: "Skip dependency check (build-package.sh -s)"
         type: boolean
         required: false
         default: false
@@ -100,12 +100,9 @@ jobs:
           source scripts/termux_generator_utils.sh
           replace_termux_name termux-packages-main "$TERMUX_APP__PACKAGE_NAME"
 
-      - name: Bootstrap termux-packages host tools
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd termux-packages-main
-          ./scripts/setup-ubuntu.sh
+      # Kein ./scripts/setup-ubuntu.sh: gebaut wird im Docker-Container (scripts/run-docker.sh), der alle
+      # Werkzeuge mitbringt. setup-ubuntu.sh zielt inzwischen auf Ubuntu 26.04 (python3.14-venv) und bricht
+      # auf ubuntu-24.04-Runnern ab.
 
       - name: Resolve package list and build options
         id: resolve
