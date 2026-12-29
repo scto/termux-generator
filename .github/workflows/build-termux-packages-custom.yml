@@ -7,7 +7,7 @@ on:
         description: "Packages to build (space-separated), e.g. apt git zip"
         required: true
       package-prefix:
-        description: "Bootstrap package name prefix (e.g. com.termux -> android.zero.studio style rename scope)"
+        description: "Bootstrap package name prefix (e.g. com.termux -> com.codeforge.app style rename scope)"
         required: false
         default: "com.termux"
       package-dirs:
