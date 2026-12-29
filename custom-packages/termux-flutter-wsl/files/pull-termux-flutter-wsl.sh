@@ -9,10 +9,10 @@ else
 fi
 
 if [ -f "$TARGET_DIR/android/app/build.gradle" ]; then
-  sed -i 's/applicationId[[:space:]]\+"[^"]*"/applicationId "android.zero.studio"/g' "$TARGET_DIR/android/app/build.gradle"
+  sed -i 's/applicationId[[:space:]]\+"[^"]*"/applicationId "com.codeforge.app"/g' "$TARGET_DIR/android/app/build.gradle"
 fi
 if [ -f "$TARGET_DIR/android/app/src/main/AndroidManifest.xml" ]; then
-  sed -i 's/package="[^"]*"/package="android.zero.studio"/g' "$TARGET_DIR/android/app/src/main/AndroidManifest.xml"
+  sed -i 's/package="[^"]*"/package="com.codeforge.app"/g' "$TARGET_DIR/android/app/src/main/AndroidManifest.xml"
 fi
 
 echo "Repository ready at: $TARGET_DIR"
