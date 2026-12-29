@@ -102,6 +102,13 @@ patch_bootstraps() {
     # doxygen hat den Tag Release_1_19_0 am 29.12.2026 neu gesetzt (Commit a4bd8c8), das GitHub-Archiv
     # hat seitdem eine andere Prüfsumme als in termux-packages. Ersetzt wird nur der alte Wert; sobald
     # termux-packages die Prüfsumme selbst korrigiert, tut diese Zeile nichts mehr.
+    # libmd: archive.hadrons.org ist zeitweise nicht erreichbar (Timeout im CI). Debian spiegelt dasselbe
+    # Archiv bitgleich (gleiche SHA256), die Prüfsumme in build.sh wird weiterhin geprüft.
+    if [[ -f termux-packages-main/packages/libmd/build.sh ]]; then
+        portable_sed_i -e 's|https://archive.hadrons.org/software/libmd/libmd-${TERMUX_PKG_VERSION}.tar.xz|https://deb.debian.org/debian/pool/main/libm/libmd/libmd_${TERMUX_PKG_VERSION}.orig.tar.xz|' \
+            termux-packages-main/packages/libmd/build.sh
+    fi
+
     if [[ -f termux-packages-main/packages/doxygen/build.sh ]]; then
         portable_sed_i -e 's/fe9147d5d423cf2433dc8e5190429b16fa97caecd381c285b622502fb54203b6/ee96512bf40caac55e7e98f68caa836d4a8b60fd91734287b2f6d12b4daf00a8/' \
             termux-packages-main/packages/doxygen/build.sh
