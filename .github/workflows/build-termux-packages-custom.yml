@@ -129,7 +129,12 @@ jobs:
             esac
           done
 
-          read -r -a raw_pkgs <<< "${{ github.event.inputs.packages }}"
+          # Eingabe tolerant lesen: ein vorangestelltes "packages:" und Kommas werden ignoriert.
+          pkg_input="${{ github.event.inputs.packages }}"
+          pkg_input="${pkg_input#packages:}"
+          pkg_input="${pkg_input//,/ }"
+          read -r -a raw_pkgs <<< "$pkg_input"
+          [[ ${#raw_pkgs[@]} -gt 0 ]] || { echo "No packages given"; exit 1; }
           resolved_pkgs=()
           for pkg in "${raw_pkgs[@]}"; do
             found=""
