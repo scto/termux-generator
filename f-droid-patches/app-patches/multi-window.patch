@@ -360,9 +360,9 @@ diff --git a/termux-app/terminal-view/src/main/java/com/termux/view/TerminalView
 index 0b3f515682..5f9452696e 100644
 --- a/termux-app/terminal-view/src/main/java/com/termux/view/TerminalView.java
 +++ b/termux-app/terminal-view/src/main/java/com/termux/view/TerminalView.java
-@@ -291,10 +291,20 @@ public boolean attachSession(TerminalSession session) {
+@@ -290,10 +290,20 @@
+     public boolean attachSession(TerminalSession session) {
          if (session == mTermSession) return false;
-         mTopRow = 0;
  
 +        // Detach the old session
 +        if (mTermSession != null) {
@@ -378,10 +378,10 @@ index 0b3f515682..5f9452696e 100644
 +            mTermSession.mAttached = true;
 +        }
 +
-         updateSize();
+         // The emulator's cached value will be read in `updateSize()` when emulator is set.
+         setTopRow(0, false);
  
-         // Wait with enabling the scrollbar until we have a terminal to get scroll position from.
-@@ -303,6 +313,15 @@ public boolean attachSession(TerminalSession session) {
+@@ -305,6 +315,15 @@
          return true;
      }
  
@@ -397,7 +397,6 @@ index 0b3f515682..5f9452696e 100644
      @Override
      public InputConnection onCreateInputConnection(EditorInfo outAttrs) {
          // Ensure that inputType is only set if TerminalView is selected view with the keyboard and
-
 From 0a20cb738916373e6af909650bf62002bdc7c6bd Mon Sep 17 00:00:00 2001
 From: ozwaldorf <self@ossian.dev>
 Date: Wed, 11 Feb 2026 13:18:04 -0500
@@ -1266,7 +1265,7 @@ diff --git a/termux-app/terminal-view/src/main/java/com/termux/view/TerminalView
 index 5f9452696e..8f367ea7ca 100644
 --- a/termux-app/terminal-view/src/main/java/com/termux/view/TerminalView.java
 +++ b/termux-app/terminal-view/src/main/java/com/termux/view/TerminalView.java
-@@ -284,42 +284,38 @@ public void setIsTerminalViewKeyLoggingEnabled(boolean value) {
+@@ -284,26 +284,20 @@
  
      /**
       * Attach a {@link TerminalSession} to this view.
@@ -1279,7 +1278,6 @@ index 5f9452696e..8f367ea7ca 100644
 -        if (session == mTermSession) return false;
 +    public TerminalSession attachSession(TerminalSession session) {
 +        if (session == mTermSession) return null;
-         mTopRow = 0;
  
 -        // Detach the old session
 -        if (mTermSession != null) {
@@ -1296,8 +1294,10 @@ index 5f9452696e..8f367ea7ca 100644
 -            mTermSession.mAttached = true;
 -        }
 -
-         updateSize();
+         // The emulator's cached value will be read in `updateSize()` when emulator is set.
+         setTopRow(0, false);
  
+@@ -312,16 +306,18 @@
          // Wait with enabling the scrollbar until we have a terminal to get scroll position from.
          setVerticalScrollBarEnabled(true);
  
