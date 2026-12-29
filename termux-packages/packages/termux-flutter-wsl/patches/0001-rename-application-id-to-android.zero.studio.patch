@@ -1,3 +1,0 @@
-This package applies package-name replacement at build time with sed:
-- applicationId -> android.zero.studio
-- AndroidManifest package -> android.zero.studio
