@@ -5,7 +5,7 @@ TARGET_DIR="${1:-$HOME/termux-flutter-wsl}"
 if [ -d "$TARGET_DIR/.git" ]; then
   git -C "$TARGET_DIR" pull --ff-only
 else
-  git clone https://github.com/ImL1s/termux-flutter-wsl "$TARGET_DIR"
+  git clone https://gitlab.com/aa22396584/termux-flutter-wsl "$TARGET_DIR"
 fi
 
 if [ -f "$TARGET_DIR/android/app/build.gradle" ]; then

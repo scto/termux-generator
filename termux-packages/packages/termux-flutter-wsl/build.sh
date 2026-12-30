@@ -1,9 +1,9 @@
-TERMUX_PKG_HOMEPAGE=https://github.com/ImL1s/termux-flutter-wsl
+TERMUX_PKG_HOMEPAGE=https://gitlab.com/aa22396584/termux-flutter-wsl
 TERMUX_PKG_DESCRIPTION="Termux Flutter WSL tooling repackaged for com.codeforge.app"
 TERMUX_PKG_LICENSE="MIT"
 TERMUX_PKG_MAINTAINER="codeforge app"
 TERMUX_PKG_VERSION=1.0.0
-TERMUX_PKG_SRCURL=https://github.com/ImL1s/termux-flutter-wsl/archive/refs/heads/main.tar.gz
+TERMUX_PKG_SRCURL=https://gitlab.com/aa22396584/termux-flutter-wsl/-/archive/master/termux-flutter-wsl-master.tar.gz
 TERMUX_PKG_SHA256=SKIP_CHECKSUM
 TERMUX_PKG_AUTO_UPDATE=true
 TERMUX_PKG_DEPENDS="bash, git, curl"
