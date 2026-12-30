@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout current repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Prepare comprehensive build environment
         shell: bash
@@ -173,7 +173,7 @@ jobs:
             tar --null -czf artifacts/termux-packages-custom-build.tar.gz --files-from -
 
       - name: Upload packed artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: termux-packages-custom-build
           path: artifacts/termux-packages-custom-build.tar.gz
