@@ -20,7 +20,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set package name
         run: echo "PACKAGE_NAME=${{ github.event.inputs.package_name }}" >> $GITHUB_ENV
@@ -51,7 +51,7 @@ jobs:
 
       # 🚀 Create new release
       - name: Create release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: rootfs-${{ env.PACKAGE_NAME }}
           name: rootfs-${{ env.PACKAGE_NAME }}
