@@ -9,8 +9,14 @@ on:
   workflow_dispatch:
     inputs:
       package_name:
-        description: "Package name for release tag (example: com.termux)"
+        description: "App package name – used for the build prefix (/data/data/<name>/files/usr) and the release tag (example: com.codeforge.app)"
         required: true
+      app_type:
+        description: "Bootstrap type: f-droid (bootstrap-<arch>.tar.xz, second stage) or play-store (bootstrap-<arch>.zip)"
+        required: false
+        default: "f-droid"
+        type: choice
+        options: [f-droid, play-store]
 
 jobs:
   build:
@@ -23,12 +29,20 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Set package name
-        run: echo "PACKAGE_NAME=${{ github.event.inputs.package_name }}" >> $GITHUB_ENV
+        env:
+          IN_NAME: ${{ github.event.inputs.package_name }}
+        run: |
+          [[ "$IN_NAME" =~ ^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z][a-zA-Z0-9_]*)+$ ]] || { echo "::error::Ungültiger Paketname '$IN_NAME'"; exit 1; }
+          echo "PACKAGE_NAME=$IN_NAME" >> "$GITHUB_ENV"
 
       # 🔹 Build bootstrap only
       - name: Build bootstrap (arm, aarch64, i686, x86_64)
         run: |
+          # --name: ohne diesen Schalter baut build-termux.sh für com.termux (Präfix /data/data/com.termux),
+          # der Paketname landete früher nur im Release-Tag.
           ./build-termux.sh \
+            --name "$PACKAGE_NAME" \
+            --type "${{ github.event.inputs.app_type || 'f-droid' }}" \
             --architectures arm,aarch64,i686,x86_64 \
             --disable-terminal \
             --disable-tasker \
@@ -39,6 +53,14 @@ jobs:
             --disable-styling \
             --disable-gui \
             --disable-x11
+
+      # Ergebnis: <paketname>-<typ>-bootstrap-<arch>.tar.xz (f-droid) bzw. .zip (play-store) im Repo-Wurzelverzeichnis
+      - name: Bootstraps prüfen
+        run: |
+          shopt -s nullglob
+          files=(./*-bootstrap-*.tar.xz ./*-bootstrap-*.zip)
+          [ ${#files[@]} -gt 0 ] || { echo "::error::Keine Bootstrap-Dateien gebaut"; ls -la; exit 1; }
+          for f in "${files[@]}"; do sha256sum "$f" | tee -a SHA256SUMS.txt; done
 
       # 🔥 Delete old release if exists
       - name: Delete existing release
@@ -56,6 +78,8 @@ jobs:
           tag_name: rootfs-${{ env.PACKAGE_NAME }}
           name: rootfs-${{ env.PACKAGE_NAME }}
           files: |
-            ./*.zip
+            ./*-bootstrap-*.tar.xz
+            ./*-bootstrap-*.zip
+            ./SHA256SUMS.txt
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
