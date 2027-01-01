@@ -27,7 +27,7 @@ on:
         required: false
         default: "master"
       skip-checks:
-        description: "Skip dependency check (build-package.sh -s)"
+        description: "Skip dependency check (build-package.sh -s) – only for packages without dependencies; ignored (with a warning) for packages that declare TERMUX_PKG_DEPENDS/BUILD_DEPENDS"
         type: boolean
         required: false
         default: false
@@ -155,11 +155,30 @@ jobs:
           cd termux-packages-main
           [[ "${{ github.event.inputs.clean-before-build }}" == 'true' ]] && ./scripts/run-docker.sh ./build-package.sh -c
 
-          build_args=(-I)
-          [[ "${{ github.event.inputs.skip-checks }}" == 'true' ]] && build_args+=(-s)
+          # -s überspringt die Abhängigkeiten komplett (auch -I lädt dann nichts): Pakete mit Abhängigkeiten
+          # (z. B. git → zlib, openssl, libcurl) scheitern dann an fehlenden Headern ("zlib.h file not found").
+          # Deshalb -s nur für Pakete ohne TERMUX_PKG_DEPENDS/BUILD_DEPENDS.
+          skip_checks='${{ github.event.inputs.skip-checks }}'
+          has_deps() {
+            local f
+            for f in packages root-packages x11-packages disabled-packages; do
+              [[ -f "$f/$1/build.sh" ]] || continue
+              grep -Eq '^TERMUX_PKG_(BUILD_)?DEPENDS="[^"]+' "$f/$1/build.sh"
+              return
+            done
+            return 1
+          }
 
           for abi in $(echo "${{ steps.resolve.outputs.abis }}" | tr ',' ' '); do
             for pkg in ${{ steps.resolve.outputs.packages }}; do
+              build_args=(-I)
+              if [[ "$skip_checks" == 'true' ]]; then
+                if has_deps "$pkg"; then
+                  echo "::warning::skip-checks ignoriert für $pkg: das Paket hat Abhängigkeiten, die sonst fehlen"
+                else
+                  build_args+=(-s)
+                fi
+              fi
               ./scripts/run-docker.sh ./build-package.sh -a "$abi" "${build_args[@]}" "$pkg"
             done
           done
